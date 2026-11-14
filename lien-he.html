@@ -73,6 +73,45 @@
         <div><dt>Giờ làm việc:</dt><dd>7h00 – 20h00, tất cả các ngày</dd></div>
       </dl>
 
+      <form class="de-lai-thong-tin" action="https://script.google.com/macros/s/AKfycbxZy6jRD7tvAEQyuDC503K5pG8CNr3qBBeb5fyhSLQocXFNh16XcdE2PaLcnigJRGN2/exec" method="post"
+            data-dang-gui="Đang gửi…"
+            data-da-nhan="Cảm ơn anh/chị. Chúng tôi đã nhận được thông tin và sẽ chủ động liên hệ lại."
+            data-loi="Chưa gửi được thông tin. Anh/chị vui lòng gọi hoặc nhắn Zalo số 0869 782 115.">
+        <h2><span class="mo-loi">Nếu anh/chị đang bận, chưa&nbsp;tiện trò chuyện lúc này,</span> <span class="cum">hãy để lại thông tin,</span> <span class="cum">chúng&nbsp;tôi sẽ chủ&nbsp;động liên&nbsp;hệ&nbsp;lại.</span></h2>
+        <p class="dan">Chỉ cần tên và số điện thoại. Chúng tôi sẽ gọi vào giờ anh/chị thấy tiện.</p>
+        <label><span>Tên anh/chị</span><input type="text" name="ten" autocomplete="name" required></label>
+        <label><span>Số điện thoại</span><input type="tel" name="so-dien-thoai" autocomplete="tel" inputmode="tel" required></label>
+        <label><span>Giờ tiện nghe máy</span><input type="text" name="gio-tien-nghe-may" placeholder="Ví dụ: sau 19 giờ, hoặc trưa thứ Bảy"></label>
+        <label class="bay" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="nut" type="submit">Gửi thông tin</button>
+        <p class="cam-ket">Thông tin này chỉ dùng để liên hệ lại với anh/chị.</p>
+        <p class="bao" role="status" hidden></p>
+      </form>
+      <script data-o-gui>
+        (function () {
+          var o = document.currentScript.previousElementSibling;
+          if (!o || !o.classList.contains('de-lai-thong-tin')) { return; }
+          var bao = o.querySelector('.bao'), nut = o.querySelector('button');
+          function noi(chu) { bao.textContent = chu; bao.hidden = false; }
+          o.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var mau = o.getAttribute('data-chua-noi');
+            if (mau !== null) { noi(mau); return; }
+            nut.disabled = true;
+            noi(o.getAttribute('data-dang-gui'));
+            fetch(o.action, { method: 'POST', body: new URLSearchParams(new FormData(o)) })
+              .then(function (r) { return r.json(); })
+              .then(function (d) {
+                if (!d || !d.ok) { throw new Error('khong nhan'); }
+                o.reset();
+                noi(o.getAttribute('data-da-nhan'));
+              })
+              .catch(function () { noi(o.getAttribute('data-loi')); })
+              .then(function () { nut.disabled = false; });
+          });
+        })();
+      </script>
+
       <p>Nếu có người giới thiệu gia đình đến với MedBridge, xin cho chúng tôi biết để gửi lời cảm ơn.</p>
       <p>Để bảo mật thông tin y tế, anh/chị có thể giữ lại các kết quả xét nghiệm để trao đổi trực tiếp trong cuộc gọi đầu tiên với bác sĩ.</p>
 
