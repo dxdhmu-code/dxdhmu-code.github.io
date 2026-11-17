@@ -3,10 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Liên hệ – Medbria</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <title>Liên hệ – MedBria</title>
+  <meta name="description" content="Trò chuyện với MedBria qua điện thoại hoặc Zalo 0869 782 115, hoặc để lại tên và số điện thoại để chúng tôi chủ động liên hệ lại. Khu vực Hà Nội, 7h00 – 20h00 tất cả các ngày.">
+  <link rel="canonical" href="https://dxdhmu-code.github.io/lien-he.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MedBria">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="Liên hệ – MedBria">
+  <meta property="og:description" content="Trò chuyện với MedBria qua điện thoại hoặc Zalo 0869 782 115, hoặc để lại tên và số điện thoại để chúng tôi chủ động liên hệ lại. Khu vực Hà Nội, 7h00 – 20h00 tất cả các ngày.">
+  <meta property="og:url" content="https://dxdhmu-code.github.io/lien-he.html">
+  <meta property="og:image" content="https://dxdhmu-code.github.io/hinh/chia-se.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MedBria – Mỗi gia đình có một bác sĩ hiểu mình.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#E8DCC6">
+  <link rel="preload" href="phong-chu/lora-vi.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="phong-chu/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="phong-chu/be-vietnam-pro-400-vi.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="phong-chu/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/svg+xml" href="hinh/logo-bieu-tuong.svg">
   <link rel="stylesheet" href="style.css">
   <script src="script.js"></script>
@@ -14,7 +29,7 @@
 <body>
 
   <header class="dau-trang">
-    <a class="logo" href="index.html" title="Về trang chủ"><img class="logo-bieu-tuong" src="hinh/logo-bieu-tuong.svg" alt="" width="630" height="530"><img class="logo-chu" src="hinh/logo-chu.svg" alt="Medbria" width="590" height="150"></a>
+    <a class="logo" href="index.html" title="Về trang chủ"><img class="logo-bieu-tuong" src="hinh/logo-bieu-tuong.svg" alt="" width="630" height="530"><img class="logo-chu" src="hinh/logo-chu.svg" alt="MedBria" width="770" height="150"></a>
     <nav aria-label="Menu">
       <ul>
         <li><a href="index.html">Trang chủ</a></li>
@@ -64,7 +79,7 @@
       </svg>
     </section>
 
-    <section class="muc" style="border-top:0; padding-top:8px">
+    <section class="muc khong-vach">
       <dl class="so-lien-lac">
         <div><dt>Điện thoại:</dt><dd><a href="tel:0869782115">0869 782 115</a></dd></div>
         <div><dt>Zalo:</dt><dd><a href="https://zalo.me/0869782115">0869 782 115</a></dd></div>
@@ -80,50 +95,55 @@
         <p class="dan">Chỉ cần tên và số điện thoại. Chúng tôi sẽ gọi vào giờ anh/chị thấy tiện.</p>
         <label><span>Tên anh/chị</span><input type="text" name="ten" autocomplete="name" required></label>
         <label><span>Số điện thoại</span><input type="tel" name="so-dien-thoai" autocomplete="tel" inputmode="tel" required></label>
-        <label><span>Giờ tiện nghe máy</span><input type="text" name="gio-tien-nghe-may" placeholder="Ví dụ: sau 19 giờ, hoặc trưa thứ Bảy"></label>
+        <label class="co-goi-y"><span>Giờ tiện nghe máy</span><input type="text" name="gio-tien-nghe-may" aria-describedby="goi-y-gio"></label>
+        <p class="goi-y" id="goi-y-gio">Ví dụ: sau 19 giờ, hoặc trưa thứ Bảy</p>
         <label class="bay" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-        <button class="nut" type="submit">Gửi thông tin</button>
+        <button class="nut" type="submit" disabled>Gửi thông tin</button>
+        <noscript><p class="bao">Biểu mẫu này cần JavaScript để gửi. Anh/chị vui lòng gọi hoặc nhắn Zalo số 0869 782 115.</p></noscript>
         <p class="cam-ket">Thông tin này chỉ dùng để liên hệ lại với anh/chị.</p>
-        <p class="bao" role="status" hidden></p>
+        <p class="bao" role="status"></p>
       </form>
       <script data-o-gui>
         (function () {
           var o = document.currentScript.previousElementSibling;
           if (!o || !o.classList.contains('de-lai-thong-tin')) { return; }
-          var bao = o.querySelector('.bao'), nut = o.querySelector('button');
-          function noi(chu) { bao.textContent = chu; bao.hidden = false; }
+          var bao = o.querySelector('.bao[role="status"]'), nut = o.querySelector('button');
+          nut.disabled = false;
+          function noi(chu, loi) { bao.textContent = chu; bao.toggleAttribute('data-loi', !!loi); }
           o.addEventListener('submit', function (e) {
             e.preventDefault();
             var mau = o.getAttribute('data-chua-noi');
             if (mau !== null) { noi(mau); return; }
             nut.disabled = true;
             noi(o.getAttribute('data-dang-gui'));
-            fetch(o.action, { method: 'POST', body: new URLSearchParams(new FormData(o)) })
+            var ngat = new AbortController();
+            var hen = setTimeout(function () { ngat.abort(); }, 20000);
+            fetch(o.action, { method: 'POST', body: new URLSearchParams(new FormData(o)), signal: ngat.signal })
               .then(function (r) { return r.json(); })
               .then(function (d) {
                 if (!d || !d.ok) { throw new Error('khong nhan'); }
                 o.reset();
                 noi(o.getAttribute('data-da-nhan'));
               })
-              .catch(function () { noi(o.getAttribute('data-loi')); })
-              .then(function () { nut.disabled = false; });
+              .catch(function () { noi(o.getAttribute('data-loi'), true); })
+              .then(function () { clearTimeout(hen); nut.disabled = false; });
           });
         })();
       </script>
 
-      <p>Nếu có người giới thiệu gia đình đến với Medbria, xin cho chúng tôi biết để gửi lời cảm ơn.</p>
+      <p>Nếu có người giới thiệu gia đình đến với MedBria, xin cho chúng tôi biết để gửi lời cảm ơn.</p>
       <p>Để bảo mật thông tin y tế, anh/chị có thể giữ lại các kết quả xét nghiệm để trao đổi trực tiếp trong cuộc gọi đầu tiên với bác sĩ.</p>
 
       <div class="khan-cap">
-        <p>Medbria không phải dịch vụ cấp cứu; trường hợp khẩn cấp gọi 115.</p>
+        <p>MedBria không phải dịch vụ cấp cứu; trường hợp khẩn cấp gọi 115.</p>
       </div>
     </section>
   </main>
 
   <footer class="chan-trang">
-    <img class="chan-hinh-logo" src="hinh/logo.svg" alt="" width="825" height="760">
-    <p class="chan-logo">Medbria – Mỗi gia đình có một bác sĩ hiểu mình.</p>
-    <p>Medbria không phải dịch vụ cấp cứu; trường hợp khẩn cấp gọi 115.</p>
+    <img class="chan-hinh-logo" src="hinh/logo.svg" alt="" width="825" height="760" loading="lazy" decoding="async">
+    <p class="chan-logo">MedBria – Mỗi gia đình có một bác sĩ hiểu mình.</p>
+    <p>MedBria không phải dịch vụ cấp cứu; trường hợp khẩn cấp gọi 115.</p>
     <p>Thông tin trên trang để tham khảo, không thay lời khuyên của bác sĩ điều trị. Thông tin sức khỏe của gia đình được giữ kín.</p>
     <p class="ve-dau"><a href="index.html">Về trang chủ</a></p>
   </footer>
