@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MedBria – Bác sĩ riêng cho gia đình</title>
   <meta name="description" content="Mỗi gia đình có một bác sĩ hiểu mình. Bác sĩ riêng của MedBria theo dõi và cố vấn sức khỏe cho cả nhà, cùng thư ký sức khỏe và một bác sĩ nòng cốt.">
-  <link rel="canonical" href="https://dxdhmu-code.github.io/">
+  <link rel="canonical" href="https://medbria.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MedBria">
   <meta property="og:locale" content="vi_VN">
   <meta property="og:title" content="MedBria – Bác sĩ riêng cho gia đình">
   <meta property="og:description" content="Mỗi gia đình có một bác sĩ hiểu mình. Bác sĩ riêng của MedBria theo dõi và cố vấn sức khỏe cho cả nhà, cùng thư ký sức khỏe và một bác sĩ nòng cốt.">
-  <meta property="og:url" content="https://dxdhmu-code.github.io/">
-  <meta property="og:image" content="https://dxdhmu-code.github.io/hinh/chia-se.png">
+  <meta property="og:url" content="https://medbria.com/">
+  <meta property="og:image" content="https://medbria.com/hinh/chia-se.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="MedBria – Mỗi gia đình có một bác sĩ hiểu mình.">
@@ -25,14 +25,96 @@
   <link rel="icon" type="image/svg+xml" href="hinh/logo-bieu-tuong.svg">
   <link rel="stylesheet" href="style.css">
   <script src="script.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MedicalOrganization",
+        "@id": "https://medbria.com/#organization",
+        "name": "MedBria",
+        "url": "https://medbria.com/",
+        "slogan": "Mỗi gia đình có một bác sĩ hiểu mình.",
+        "description": "Bác sĩ riêng của MedBria theo dõi và cố vấn sức khỏe cho cả nhà, cùng thư ký sức khỏe và một bác sĩ nòng cốt.",
+        "logo": "https://medbria.com/hinh/logo.svg",
+        "image": "https://medbria.com/hinh/chia-se.png",
+        "telephone": "+84869782115",
+        "areaServed": {
+          "@type": "City",
+          "name": "Hà Nội"
+        },
+        "availableLanguage": "vi",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "telephone": "+84869782115",
+          "areaServed": "VN",
+          "availableLanguage": "vi",
+          "hoursAvailable": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "07:00",
+            "closes": "20:00"
+          }
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://medbria.com/#website",
+        "url": "https://medbria.com/",
+        "name": "MedBria",
+        "inLanguage": "vi-VN",
+        "publisher": {
+          "@id": "https://medbria.com/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://medbria.com/#webpage",
+        "url": "https://medbria.com/",
+        "name": "MedBria – Bác sĩ riêng cho gia đình",
+        "inLanguage": "vi-VN",
+        "isPartOf": {
+          "@id": "https://medbria.com/#website"
+        },
+        "about": {
+          "@id": "https://medbria.com/#organization"
+        },
+        "primaryImageOfPage": "https://medbria.com/hinh/chia-se.png"
+      },
+      {
+        "@type": "MedicalService",
+        "@id": "https://medbria.com/#service-bac-si-rieng",
+        "name": "Bác sĩ riêng cho gia đình",
+        "description": "Bác sĩ riêng theo dõi và cố vấn sức khỏe cho cả gia đình, cùng thư ký sức khỏe và bác sĩ nòng cốt; báo cáo sức khỏe hằng tháng.",
+        "provider": {
+          "@id": "https://medbria.com/#organization"
+        },
+        "areaServed": {
+          "@type": "City",
+          "name": "Hà Nội"
+        },
+        "url": "https://medbria.com/"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
   <header class="dau-trang">
-    <a class="logo" href="index.html" title="Về trang chủ"><img class="logo-bieu-tuong" src="hinh/logo-bieu-tuong.svg" alt="" width="630" height="530"><img class="logo-chu" src="hinh/logo-chu.svg" alt="MedBria" width="770" height="150"></a>
+    <a class="logo" href="./" title="Về trang chủ"><img class="logo-bieu-tuong" src="hinh/logo-bieu-tuong.svg" alt="" width="630" height="530"><img class="logo-chu" src="hinh/logo-chu.svg" alt="MedBria" width="770" height="150"></a>
     <nav aria-label="Menu">
       <ul>
-        <li><a href="index.html" aria-current="page">Trang chủ</a></li>
+        <li><a href="./" aria-current="page">Trang chủ</a></li>
         <li class="chi-loi-hua"><a href="loi-hua.html">Lời hứa</a></li>
         <li><a href="sau-vien.html">Tại nhà</a></li>
         <li><a href="lien-he.html">Liên hệ</a></li>
@@ -236,7 +318,7 @@
     <p class="chan-logo">MedBria – Mỗi gia đình có một bác sĩ hiểu mình.</p>
     <p>MedBria không phải dịch vụ cấp cứu; trường hợp khẩn cấp gọi 115.</p>
     <p>Thông tin trên trang để tham khảo, không thay lời khuyên của bác sĩ điều trị. Thông tin sức khỏe của gia đình được giữ kín.</p>
-    <p class="ve-dau"><a href="index.html">Về trang chủ</a></p>
+    <p class="ve-dau"><a href="./">Về trang chủ</a></p>
   </footer>
 </body>
 </html>

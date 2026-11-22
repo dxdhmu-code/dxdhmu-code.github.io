@@ -12,6 +12,6 @@ var AN_MUC_CO_VAN = false;
   }
   if (goc.getAttribute('data-hide-loi-hua') === 'true' &&
       goc.getAttribute('data-trang') === 'loi-hua') {
-    window.location.replace('index.html');
+    window.location.replace('./');
   }
 })();
